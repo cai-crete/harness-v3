@@ -1,0 +1,33 @@
+SESSION: 2026-04-20
+TASK: CLAUDE.md 업데이트
+
+## 무엇을 했는가
+
+AGENTS.md(2026-04-18 업데이트) 이후 발생한 CLAUDE.md 정합성 불일치를 해소했다.
+
+Step-back 사고 적용:
+- 추상 원칙: CLAUDE.md = 부트스트랩(OS) → 최소·정확·비중복, AGENTS.md를 향해 올바르게 포인팅
+- 진단: 6개 불일치 항목 식별 (경로 오류 2건 CRITICAL, 구조 누락 3건 HIGH, 개선 2건 MID)
+- 실행: 전체 재작성
+
+주요 변경:
+- progress 경로: `docs/exec-plans/progress/` → `docs/progress/`
+- progress 파일명: 두 종류 공존 (노드 = `[node_name]-progress.md`, 하네스 = `claude-progress.txt`)
+- exec-plan 경로: 타입별 서브디렉토리 (Review / Protocol / Frontend) 명시
+- 세션 루틴: AGENTS.md 7단계 위임 구조로 교체 (중복 제거)
+- 루프 체계: 3-루프 표 추가 + AGENTS.md 참조
+- 금지 행동: 단일 섹션으로 통합 + OPERATIONS.md 참조
+
+## 어디까지 완료됐는가
+
+- CLAUDE.md 업데이트 완료
+- exec-plan: docs/exec-plans/active/Review/claude-md-update-260420.md
+- 2세션 연속 작업: AGENTS.md(04-18) → CLAUDE.md(04-20) 정합성 확보
+
+## 다음에 무엇을 해야 하는가
+
+1. harness-audit-261017.md Phase 1·2 실제 적용 여부 검증
+   - .claude/hooks/session-init.sh line 18 파일명 교정 확인 (C-4)
+   - loop-orchestrator.txt "Prontend"→"Frontend" 전환 확인
+2. Phase 2-C (post-protocol.js 패턴 확장) — 사용자 확인 후 적용
+3. harness-audit-261017.md 모든 항목 완료 확인 후 completed/ 이동
