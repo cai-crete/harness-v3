@@ -40,6 +40,7 @@ project_[node_name]/
 CAI/
 ├── AGENTS.md              ← Agent 행동 헌법 (모든 세션 첫 로드)
 ├── ARCHITECTURE.md        ← 이 파일. 기술 구조 지도
+├── import/                ← 외부 자료를 임시로 불러오는 버퍼 공간
 ├── .claude/
 │   └── plugins/
 │       └── ralph-wiggum/          ← Loop Protocol 자가-반복 검증 플러그인
